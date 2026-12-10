@@ -15,7 +15,6 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 
 ## Before going live
 
-- Confirm the main business address (the old site lists both Dasmariñas City and General Trias City) and update it in the page and the JSON-LD.
 - Connect the quote form to a form service or backend; it currently only validates input.
 - Replace photos with the original high-resolution files.
 - Point `og:image` and `logo` URLs at the final domain.
