@@ -235,6 +235,19 @@ dialog button:hover{background:var(--y);color:var(--ink);border-color:var(--y)}
 .mapc h2{font-size:32px;margin-bottom:12px}
 .mapc p{color:#dedbd2;font-size:15px}.mapc .hrs{color:#a9a69c}
 @media(max-width:600px){.mapf{height:auto;display:flex;flex-direction:column}.mapf iframe{position:relative;height:320px;order:-1}.mapf::before{height:320px;inset:0 0 auto}.mapc{position:relative;left:auto;top:auto;translate:none;width:auto;border-radius:0}}
+/* mobile quick-contact bar */
+.mbar{display:none}
+@media(max-width:860px){
+body{padding-bottom:78px}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(17,17,17,.95);backdrop-filter:blur(10px);border-top:3px solid var(--y);box-shadow:0 -8px 24px rgba(0,0,0,.25);transform:translateY(115%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.mbar.show{transform:none}
+.mbar .mb{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 10px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .15s,background .2s,color .2s}
+.mbar .mb:active{transform:scale(.96)}
+.mbar .mb.call{border:2px solid #fff;color:#fff}.mbar .mb.call:hover{background:#fff;color:var(--ink)}
+.mbar .mb.quote{background:var(--y);color:var(--ink);border:2px solid var(--y)}.mbar .mb.quote:hover{background:#fff;border-color:#fff}
+.mbar.show .mb.call svg{animation:ring 2.8s ease-in-out 1s infinite}
+}
+@keyframes ring{0%,20%,100%{transform:none}4%,12%{transform:rotate(-14deg)}8%,16%{transform:rotate(14deg)}}
 /* reveal */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}

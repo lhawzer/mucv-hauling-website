@@ -42,6 +42,16 @@ menu.addEventListener('click',()=>{const o=hd.classList.toggle('open');menu.setA
 document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{hd.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
 const navs=[...document.querySelectorAll('#nav a')];
 
+/* mobile quick-contact bar: shows after the hero, hides while the quote form is on screen */
+const mb=$('#mbar');
+if(mb){
+  const q=$('#quote');if(q)mb.querySelector('.quote').setAttribute('href','#quote');
+  let qv=false;
+  const upd=()=>mb.classList.toggle('show',scrollY>240&&!qv);
+  if(q&&'IntersectionObserver' in window){const qo=new IntersectionObserver(es=>{qv=es[0].isIntersecting;upd()},{threshold:.1});qo.observe(q)}
+  addEventListener('scroll',upd,{passive:true});upd();
+}
+
 /* reveal and counters */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const count=el=>{const n=+el.dataset.n,s=el.dataset.s||'';if(reduce){el.textContent=n+s;return}const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1400),e=1-(1-p)**3;el.textContent=Math.round(n*e)+s;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
