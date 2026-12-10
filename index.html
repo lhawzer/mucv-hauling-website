@@ -234,7 +234,53 @@ textarea{min-height:120px;resize:vertical}
 .err{color:#b42318;font-size:14px;margin-top:4px;display:none}
 .f.bad .err{display:block}.f.bad input{border-color:#b42318}
 .ok{display:none;padding:18px;border-radius:12px;background:#fff6c2;border:2px solid var(--y);margin-top:16px;font-weight:600}
-.info{background:var(--ink);color:#fff;border-radius:22px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:22px}
+.ok.bad{background:#fdecea;border-color:#b42318}
+.ok.done{display:block;margin:0;padding:28px;font-weight:500}.ok.done h3{margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;list-style:none;margin:0 0 10px;padding:0;counter-reset:s}
+.steps li{counter-increment:s;font-size:14px;font-weight:600;color:#8f8a7c;display:flex;align-items:center;gap:8px;transition:color .3s}
+.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--con);color:var(--ink);font-size:13px;transition:background .3s,transform .3s}
+.steps li.on{color:var(--ink)}.steps li.on::before{background:var(--y);transform:scale(1.12)}
+.steps li.dn::before{content:"✓";background:var(--ink);color:var(--y)}
+.prog{height:6px;border-radius:3px;background:var(--con);overflow:hidden;margin-bottom:28px}
+.prog i{display:block;height:100%;width:25%;background:repeating-linear-gradient(-45deg,var(--y) 0 10px,var(--ink) 10px 20px);transition:width .5s cubic-bezier(.7,0,.2,1)}
+fieldset{border:0;padding:0;margin:0}
+.st{display:none}.st.on{display:block;animation:stin .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes stin{from{opacity:0;transform:translateX(24px)}}
+legend{font:850 26px/1.1 Archivo,sans-serif;font-stretch:80%;margin-bottom:6px;padding:0}
+legend b,label b{color:#b42318}
+.hint{color:var(--mut);font-size:15px;margin-bottom:16px}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pick{position:relative;display:flex;align-items:center;gap:12px;padding:14px;border:1.5px solid #cfcabd;border-radius:12px;cursor:pointer;font-weight:600;font-size:15px;transition:border-color .2s,background .2s,transform .2s}
+.pick:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick .ic{width:40px;height:40px;border-radius:10px;margin:0;flex:none}.pick .ic svg{width:22px;height:22px}
+.pick:has(input:checked){border-color:var(--ink);background:#fff6c2}
+.pick:has(input:checked) .ic{background:var(--y);color:var(--ink)}
+.pick:has(input:focus-visible){outline:3px solid var(--y);outline-offset:2px}
+.pick::after{content:"";position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:50%;border:1.5px solid #cfcabd;background:#fff;transition:all .2s}
+.pick:has(input:checked)::after{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffd400' stroke-width='4'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--ink)}
+.chks{display:flex;flex-wrap:wrap;gap:8px}
+.chk{position:relative;cursor:pointer}
+.chk input{position:absolute;opacity:0;width:1px;height:1px}
+.chk span{display:inline-block;padding:10px 16px;border:1.5px solid #cfcabd;border-radius:999px;font-size:15px;font-weight:500;transition:all .2s}
+.chk:hover span{border-color:var(--ink)}
+.chk input:checked+span{background:var(--ink);color:var(--y);border-color:var(--ink)}
+.chk input:focus-visible+span{outline:3px solid var(--y);outline-offset:2px}
+.cb{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px}
+.cb input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--ink)}
+.f.bad textarea,.f.bad select{border-color:#b42318}
+#e-svc{margin-top:10px}.st.bad #e-svc{display:block}
+.hp{position:absolute;left:-9999px;width:1px;height:1px}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
+.nav2 .btn:last-child{margin-left:auto}
+.btn.back{background:#fff}
+.btn[disabled]{opacity:.6;pointer-events:none}
+.sum{background:var(--con);border-radius:12px;padding:16px 18px;font-size:15px;margin-top:8px}
+.sum h4{margin:0 0 8px;font-size:15px}
+.sum dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:0}
+.sum dt{color:var(--mut)}.sum dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:600px){.picks{grid-template-columns:minmax(0,1fr)}.steps li{font-size:0;justify-content:center}.steps li.on{font-size:13px}.nav2 .btn{flex:1;justify-content:center}}
+.info{align-self:start;background:var(--ink);color:#fff;border-radius:22px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:22px}
 .info h3{color:var(--y);font-size:20px;margin-bottom:4px}
 .info p{margin:0;color:#dedbd2}
 .info a{text-decoration:none;border-bottom:1px solid #555;transition:border-color .2s,color .2s}
@@ -396,25 +442,64 @@ dialog button:hover{background:var(--y);color:var(--ink);border-color:var(--y)}
 
 <section class="band quote" id="quote" aria-labelledby="qt-h">
   <div class="wrap">
-    <form id="qf" novalidate>
+    <form id="qf" novalidate aria-labelledby="qt-h">
       <h2 id="qt-h" style="margin-bottom:8px">Request a quote</h2>
-      <p class="lede" style="font-size:16px;margin-bottom:24px">Tell us about your next project. We reply within office hours.</p>
-      <div class="row">
-        <div class="f"><label for="fn">First name <b>*</b></label><input id="fn" name="first" autocomplete="given-name" required><div class="err">Please enter your first name.</div></div>
-        <div class="f"><label for="ln">Last name <b>*</b></label><input id="ln" name="last" autocomplete="family-name" required><div class="err">Please enter your last name.</div></div>
+      <p class="lede" style="font-size:16px;margin-bottom:22px">Four quick steps. The more detail you give, the faster and more accurate our quote.</p>
+      <ol class="steps" id="steps" aria-label="Form progress"><li class="on">Service</li><li>Load</li><li>Schedule</li><li>Contact</li></ol>
+      <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+      <input type="text" name="_honey" id="hp" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+
+      <fieldset class="st on" data-s="0">
+        <legend>What do you need? <b>*</b></legend>
+        <p class="hint">Choose one or more services.</p>
+        <div class="picks" id="svpick"></div>
+        <div class="err" id="e-svc">Please choose at least one service.</div>
+      </fieldset>
+
+      <fieldset class="st" data-s="1">
+        <legend>Tell us about the load</legend>
+        <div class="f"><label for="items">What needs to be moved or lifted? <b>*</b></label><textarea id="items" name="items" required placeholder="Example: 2 CNC machines, a 5-tonne transformer, or 40 crated pallets"></textarea><div class="err">Please describe the items.</div></div>
+        <div class="row">
+          <div class="f"><label for="wt">Heaviest item, approx.</label><select id="wt" name="weight"><option value="">Not sure</option><option>Under 1 tonne</option><option>1 to 5 tonnes</option><option>5 to 10 tonnes</option><option>10 to 25 tonnes</option><option>Over 25 tonnes</option></select></div>
+          <div class="f"><label for="dim">Largest size (L × W × H)</label><input id="dim" name="dimensions" placeholder="Example: 3 m × 2 m × 2.5 m"></div>
+        </div>
+        <div class="f"><label>Extra handling needed</label><div class="chks" id="extras"></div></div>
+      </fieldset>
+
+      <fieldset class="st" data-s="2">
+        <legend>Where and when</legend>
+        <div class="row">
+          <div class="f"><label for="from">Pickup or job site location <b>*</b></label><input id="from" name="pickup" required placeholder="City or full address"><div class="err">Please enter a location.</div></div>
+          <div class="f"><label for="to">Drop-off location</label><input id="to" name="dropoff" placeholder="Leave blank for on-site lifting"></div>
+        </div>
+        <div class="row">
+          <div class="f"><label for="dt">Preferred start date</label><input id="dt" name="date" type="date"></div>
+          <div class="f"><label for="st">Timing</label><select id="st" name="timing"><option>Flexible</option><option>Urgent, as soon as possible</option><option>Must be on this exact date</option><option>Just planning or budgeting</option></select></div>
+        </div>
+        <div class="f"><label for="site">Site access notes</label><textarea id="site" name="site_notes" style="min-height:90px" placeholder="Narrow gates, upper floors, working hours, permits, power lines nearby"></textarea></div>
+      </fieldset>
+
+      <fieldset class="st" data-s="3">
+        <legend>How can we reach you?</legend>
+        <div class="row">
+          <div class="f"><label for="fn">Full name <b>*</b></label><input id="fn" name="name" autocomplete="name" required><div class="err">Please enter your name.</div></div>
+          <div class="f"><label for="co">Company</label><input id="co" name="company" autocomplete="organization"></div>
+        </div>
+        <div class="row">
+          <div class="f"><label for="em">Email <b>*</b></label><input id="em" name="email" type="email" autocomplete="email" required><div class="err">Please enter a valid email.</div></div>
+          <div class="f"><label for="ph">Mobile or phone <b>*</b></label><input id="ph" name="phone" type="tel" autocomplete="tel" required placeholder="09XX XXX XXXX"><div class="err">Please enter a phone number.</div></div>
+        </div>
+        <div class="f"><label>Best way to contact you</label><div class="chks" id="via"></div></div>
+        <div class="f"><label class="cb"><input type="checkbox" id="agree" required> <span>I agree that MUCV may use these details to prepare my quote, as described in the <a href="https://www.mucv-haulingservices.com/privacy-policy">privacy policy</a>. <b>*</b></span></label><div class="err">Please tick to continue.</div></div>
+        <div class="sum" id="sum" aria-live="polite"></div>
+      </fieldset>
+
+      <div class="nav2">
+        <button type="button" class="btn back" id="back" hidden>Back</button>
+        <button type="button" class="btn" id="next">Continue <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button type="submit" class="btn" id="send" hidden>Send quote request <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
-      <div class="row">
-        <div class="f"><label for="em">Email <b>*</b></label><input id="em" name="email" type="email" autocomplete="email" required><div class="err">Please enter a valid email.</div></div>
-        <div class="f"><label for="ph">Phone</label><input id="ph" name="phone" type="tel" autocomplete="tel"></div>
-      </div>
-      <div class="row">
-        <div class="f"><label for="sv">Service needed</label><select id="sv" name="service"><option value="">Choose a service</option></select></div>
-        <div class="f"><label for="st">When are you looking to start?</label><select id="st" name="start"><option>As soon as possible</option><option>Within 2 weeks</option><option>Within a month</option><option>1 to 3 months</option><option>Just planning</option></select></div>
-      </div>
-      <div class="f"><label for="co">Company</label><input id="co" name="company" autocomplete="organization"></div>
-      <div class="f"><label for="sc">Scope of work</label><textarea id="sc" name="scope" placeholder="What needs to be moved, its approximate size and weight, pickup and drop-off locations"></textarea></div>
-      <button class="btn" type="submit">Send request <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <div class="ok" id="ok" role="status"></div>
+      <div class="ok" id="ok" role="status" tabindex="-1"></div>
     </form>
     <aside class="info rv" aria-label="Contact details">
       <div><h3>Phone</h3><p><a href="tel:+639561650877" class="nw">+63 956 165 0877</a><br><a href="tel:+639054352441" class="nw">+63 905 435 2441</a><br><a href="tel:+63468401690" class="nw">(046) 840 1690</a></p></div>
@@ -460,7 +545,6 @@ const svcs=[
 ['dig','Heavy equipment rental','Well-maintained, high-performance machinery for construction, landscaping, demolition and industrial work, on short-term or long-term hire.']];
 const $=s=>document.querySelector(s);
 $('#svcs').innerHTML=svcs.map(s=>`<article class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ico[s[0]]}</svg></div><h3>${s[1]}</h3><p>${s[2]}</p></article>`).join('');
-$('#sv').insertAdjacentHTML('beforeend',svcs.map(s=>`<option>${s[1]}</option>`).join(''));
 const clients=[['amkor','Amkor Technology'],['nippon-sanso','Nippon Sanso'],['db-schenker','DB Schenker'],['schneider','Schneider Electric'],['ptgi','Pilipinas Trade Gas Inc.']];
 const logos=clients.map(c=>`<img src="img/client-${c[0]}.png" alt="${c[1]}" loading="lazy">`).join('');
 $('#track').innerHTML=logos+logos+logos+logos;
@@ -507,13 +591,61 @@ $('#lbp').onclick=()=>show(cur-1);$('#lbn').onclick=()=>show(cur+1);$('#lbx').on
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 
-/* form */
-$('#qf').addEventListener('submit',e=>{
-  e.preventDefault();let good=true;
-  [['fn',v=>v.trim()],['ln',v=>v.trim()],['em',v=>/^\S+@\S+\.\S+$/.test(v)]].forEach(([id,t])=>{const el=$('#'+id),ok=t(el.value);el.closest('.f').classList.toggle('bad',!ok);el.setAttribute('aria-invalid',!ok);if(!ok&&good){el.focus();good=false}});
-  if(!good)return;
-  const ok=$('#ok');ok.style.display='block';
-  ok.textContent='Thanks, '+$('#fn').value.trim()+'. This is a design preview, so nothing was sent. On the live site this form will go straight to the MUCV team.';
+/* quote form */
+/* Where requests go: FormSubmit forwards each request by email. Change TO to another inbox if needed.
+   The first request triggers a one-time activation email to that inbox. */
+const TO='mel.mucv@gmail.com';
+const ENDPOINT='https://formsubmit.co/ajax/'+TO;
+const LIVE=/(^|\.)mucv-haulingservices\.com$|\.pages\.dev$|\.github\.io$/.test(location.hostname);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#svpick').innerHTML=svcs.map((s,i)=>`<label class="pick"><input type="checkbox" name="services" value="${s[1]}" id="sv${i}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ico[s[0]]}</svg></span>${s[1]}</label>`).join('');
+$('#extras').innerHTML=['Crating','Barrier packing','Disassembly','Reinstallation','Storage','Forklift on site'].map((x,i)=>`<label class="chk"><input type="checkbox" name="extras" value="${x}" id="ex${i}"><span>${x}</span></label>`).join('');
+$('#via').innerHTML=['Phone call','SMS or Viber','Email'].map((x,i)=>`<label class="chk"><input type="radio" name="contact_via" value="${x}" id="via${i}"${i?'':' checked'}><span>${x}</span></label>`).join('');
+const qf=$('#qf'),sts=[...qf.querySelectorAll('.st')],lis=[...document.querySelectorAll('#steps li')];
+let step=0;
+const vals=n=>[...qf.querySelectorAll(`[name="${n}"]:checked`)].map(i=>i.value);
+const checkStep=i=>{
+  let good=true;const st=sts[i];
+  if(i===0){const ok=vals('services').length>0;st.classList.toggle('bad',!ok);if(!ok){good=false;st.querySelector('input').focus()}}
+  st.querySelectorAll('[required]').forEach(el=>{
+    const v=el.type==='checkbox'?el.checked:el.type==='email'?/^\S+@\S+\.\S+$/.test(el.value.trim()):el.type==='tel'?el.value.replace(/\D/g,'').length>=7:el.value.trim();
+    const f=el.closest('.f');if(f)f.classList.toggle('bad',!v);el.setAttribute('aria-invalid',!v);
+    if(!v&&good){el.focus();good=false}});
+  return good};
+const summary=()=>{const rows=[['Services',vals('services').join(', ')],['Load',$('#items').value],['Heaviest',$('#wt').value],['Size',$('#dim').value],['Extras',vals('extras').join(', ')],['From',$('#from').value],['To',$('#to').value],['Date',$('#dt').value],['Timing',$('#st').value]].filter(r=>String(r[1]).trim());
+  $('#sum').innerHTML='<h4>Your request so far</h4><dl>'+rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')+'</dl>'};
+const go=i=>{step=i;sts.forEach((s,k)=>s.classList.toggle('on',k===i));lis.forEach((l,k)=>{l.classList.toggle('on',k===i);l.classList.toggle('dn',k<i)});
+  $('#bar').style.width=(i+1)*25+'%';$('#back').hidden=i===0;$('#next').hidden=i===3;$('#send').hidden=i!==3;
+  if(i===3)summary();
+  const top=qf.getBoundingClientRect().top;if(top<0)qf.scrollIntoView({behavior:reduce?'auto':'smooth'});
+  const first=sts[i].querySelector('input,textarea,select');if(first&&i)setTimeout(()=>first.focus({preventScroll:true}),50)};
+$('#next').addEventListener('click',()=>{if(checkStep(step))go(step+1)});
+$('#back').addEventListener('click',()=>go(step-1));
+qf.addEventListener('change',e=>{if(e.target.name==='services')sts[0].classList.remove('bad');const f=e.target.closest('.f');if(f&&f.classList.contains('bad'))checkStep(step)});
+qf.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&step<3){e.preventDefault();$('#next').click()}});
+qf.addEventListener('submit',async e=>{
+  e.preventDefault();if(!checkStep(3))return;
+  if($('#hp').value)return;
+  const ok=$('#ok'),btn=$('#send');ok.className='ok';ok.style.display='none';
+  const data={_subject:'New quote request: '+vals('services').join(', '),_template:'table',_captcha:'false',
+    Name:$('#fn').value.trim(),Company:$('#co').value.trim(),Email:$('#em').value.trim(),Phone:$('#ph').value.trim(),'Contact via':vals('contact_via').join(''),
+    Services:vals('services').join(', '),Load:$('#items').value.trim(),'Heaviest item':$('#wt').value||'Not sure',Dimensions:$('#dim').value.trim(),'Extra handling':vals('extras').join(', '),
+    Pickup:$('#from').value.trim(),'Drop-off':$('#to').value.trim(),'Preferred date':$('#dt').value,Timing:$('#st').value,'Site notes':$('#site').value.trim(),_replyto:$('#em').value.trim()};
+  const name=esc(data.Name.split(' ')[0]);
+  const done=msg=>{qf.querySelectorAll('.st,.nav2,.steps,.prog').forEach(n=>n.style.display='none');ok.className='ok done';ok.innerHTML=msg;ok.focus()};
+  if(!LIVE){done(`<h3>Thanks, ${name}!</h3><p>This is the design preview, so nothing was sent. On the live site this request goes straight to the MUCV team by email.</p>`);return}
+  btn.disabled=true;btn.firstChild.textContent='Sending… ';
+  try{
+    const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||'send failed');
+    done(`<h3>Request sent. Thank you, ${name}!</h3><p>Our team will get back to you within office hours, Monday to Friday 8:00 AM to 5:30 PM and Saturday 8:00 AM to 12:00 PM. For urgent jobs call <a href="tel:+639561650877">+63 956 165 0877</a>.</p>`);
+    if(window.gtag)gtag('event','generate_lead',{form:'quote',services:data.Services});
+  }catch(err){
+    ok.classList.add('bad');ok.style.display='block';
+    ok.innerHTML='Sorry, your request could not be sent. Please try again, or call <a href="tel:+639561650877">+63 956 165 0877</a> or email <a href="mailto:mel.mucv@gmail.com">mel.mucv@gmail.com</a>.';
+    btn.disabled=false;btn.firstChild.textContent='Send quote request ';
+  }
 });
 }
 </script>

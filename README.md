@@ -15,7 +15,7 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 
 ## Before going live
 
-- Connect the quote form to a form service or backend; it currently only validates input.
+- Quote form: requests are emailed through FormSubmit (formsubmit.co) to mel.mucv@gmail.com. The first live request sends a one-time activation email to that inbox; click the link in it. To change the inbox, edit `TO` near `/* quote form */` in index.html. On any other host the form runs in preview mode and sends nothing.
 - Replace photos with the original high-resolution files.
 - Point `og:image` and `logo` URLs at the final domain.
 
