@@ -28,7 +28,9 @@ css += '''
 /* multi-page additions */
 .nav a.cur{color:#fff}.nav a.cur::after{transform:scaleX(1)}
 .phero{position:relative;background:var(--ink);color:#fff;background-size:cover;background-position:center}
-.phero .wrap{padding:clamp(48px,7vw,104px) max(5vw,16px) clamp(44px,5vw,72px)}
+.phero .wrap{padding:clamp(48px,7vw,104px) 0 clamp(44px,5vw,72px)}
+.phero>.wrap{margin-inline:max(5vw,16px)}
+@media(min-width:1340px){.phero>.wrap{margin-inline:auto}}
 .phero h1{font-size:clamp(44px,6.4vw,84px);font-stretch:68%;max-width:14ch;margin:14px 0 18px}
 .phero p{font-size:clamp(17px,1.5vw,20px);color:#d6d3ca;max-width:56ch;margin:0}
 .crumbs{font-size:14px;color:#a9a69c}.crumbs a{text-decoration:none;color:#d6d3ca;transition:color .2s}.crumbs a:hover{color:var(--y)}
@@ -189,7 +191,7 @@ page('services.html', 'services.html', 'Services | Crane Lifting, Rigging and Ha
 
 page('projects.html', 'projects.html', 'Projects | MUCV Hauling Services',
      'Recent crane lifts, rigging, crating and machine moves by MUCV Hauling Services for clients including Amkor Technology Philippines and Nippon Sanso Ingasco.',
-     'projects', '\n'.join([phero('Projects', 'Delivering heavy solutions with care', 'A look at recent lifts, hauls and rigging jobs for industrial clients across the Philippines.', 'tank-transport.webp'), projects, clients, stats, CTA]),
+     'projects', '\n'.join([phero('Projects', 'Recent lifts, hauls and rigging jobs', 'Photos from the job site: crane lifts, tank hauls, crating and machine moves for industrial clients.', 'tank-transport.webp'), projects, clients, stats, CTA]),
      [{'@type': 'CollectionPage', 'name': 'Projects', 'about': BIZREF}, crumbs('Projects', 'projects')])
 
 page('about.html', 'about.html', 'About Us | MUCV Hauling Services',
@@ -200,7 +202,7 @@ page('about.html', 'about.html', 'About Us | MUCV Hauling Services',
 faq_ld = {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQS]}
 page('faq.html', 'faq.html', 'FAQ | MUCV Hauling Services',
      'Answers about MUCV Hauling Services: service areas, services offered, quotes, office hours, equipment rental, crating and machine relocation.',
-     'faq', '\n'.join([phero('FAQ', 'Frequently asked questions', 'Quick answers about our services, coverage and how to get a quote.', 'warehouse-crating.webp'), faq, CTA]),
+     'faq', '\n'.join([phero('FAQ', 'Your questions, answered', 'Quick answers about our services, coverage and how to get a quote.', 'warehouse-crating.webp'), faq, CTA]),
      [faq_ld, crumbs('FAQ', 'faq')])
 
 page('contact.html', 'contact.html', 'Contact and Get a Quote | MUCV Hauling Services',
