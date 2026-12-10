@@ -2,6 +2,13 @@
 
 Redesigned website for [MUCV Hauling Services](https://www.mucv-haulingservices.com/): rigging, crane lifting, hauling, crating, machine relocation and heavy equipment rental in Cavite, Philippines.
 
+## Two versions to compare
+
+- **Single page:** `index.html` at the root. Live: https://lhawzer.github.io/mucv-hauling-website/
+- **6 pages:** `multi/` (Home, Services, Projects, About, FAQ, Contact). Live: https://lhawzer.github.io/mucv-hauling-website/multi/
+
+The 6-page version is generated from the single page, so design and content stay in sync. After editing `index.html`, rebuild it with `python3 tools/build_multi.py`. Each page gets its own title, meta description, canonical URL and schema (BreadcrumbList on every inner page, FAQPage on FAQ, ContactPage and LocalBusiness on Contact).
+
 ## What's here
 
 - `index.html`: the whole site (one page, no build step). Sections: services, projects gallery, about, service areas, FAQ, quote form, contact.
