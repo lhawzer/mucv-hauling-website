@@ -75,7 +75,7 @@ lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key===
 if($('#qf')){
 /* Where requests go: FormSubmit forwards each request by email. Change TO to another inbox if needed.
    The first request triggers a one-time activation email to that inbox. */
-const TO='mel.mucv@gmail.com';
+const TO='lhawrence.t@gmail.com';
 const ENDPOINT='https://formsubmit.co/ajax/'+TO;
 const LIVE=/(^|\.)mucv-haulingservices\.com$|\.pages\.dev$|\.github\.io$/.test(location.hostname);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
